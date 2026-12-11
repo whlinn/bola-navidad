@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro pequeño mundo ❄️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #fff8ef;
+  background:
+    radial-gradient(ellipse at 50% 25%, #405044 0%, #19271f 48%, #101914 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 30px 14px;
+}
+
+.page {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #e7cfae;
+  letter-spacing: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(27px, 6vw, 42px);
+  font-weight: normal;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: #e4d6c5;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 auto 26px;
+}
+
+.globe-area {
+  width: min(100%, 440px);
+  margin: auto;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.globe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  border-radius: 50% 50% 43% 43%;
+  overflow: hidden;
+  border: 3px solid rgba(255,255,255,.65);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.5), transparent 17%),
+    linear-gradient(145deg, #e5e2d8, #aab7ad 45%, #647b70);
+  box-shadow:
+    inset 12px 8px 25px rgba(255,255,255,.35),
+    inset -12px -12px 30px rgba(12,30,20,.35),
+    0 0 35px rgba(255,238,201,.17),
+    0 20px 40px rgba(0,0,0,.4);
+  transition: transform .25s ease;
+}
+
+.globe.shaking {
+  animation: shake .75s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: rotate(0deg); }
+  15% { transform: rotate(-5deg) translateY(-4px); }
+  30% { transform: rotate(5deg) translateY(2px); }
+  45% { transform: rotate(-4deg); }
+  60% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#718b83, #d4d7c6 72%, #edf0e6);
+}
+
+.tree {
+  position: absolute;
+  bottom: 16%;
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 90px solid #284c38;
+  filter: drop-shadow(0 4px 3px rgba(0,0,0,.2));
+}
+
+.tree::after {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 28px;
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 65px solid #386247;
+}
+
+.tree.one {
+  left: 4%;
+  transform: scale(.8);
+}
+
+.tree.two {
+  right: 2%;
+  transform: scale(.95);
+}
+
+.ground {
+  position: absolute;
+  z-index: 2;
+  bottom: -7%;
+  left: -5%;
+  width: 110%;
+  height: 31%;
+  background:
+    radial-gradient(ellipse at 20% 20%, #fff 0%, transparent 35%),
+    radial-gradient(ellipse at 75% 15%, #fff 0%, transparent 35%),
+    linear-gradient(#fffefa, #e8eee8);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -7px 25px rgba(255,255,255,.55);
+}
+
+.ground::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 8%;
+  width: 85%;
+  height: 28px;
+  background: #fffefa;
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+.photo-frame {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 68%;
+  padding: 9px;
+  background: linear-gradient(145deg, #fffdf5, #eadcc7);
+  border: 2px solid #fff9eb;
+  border-radius: 12px;
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.25),
+    0 0 18px rgba(255,245,220,.35);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.photo-caption {
+  color: #6b5746;
+  font-size: 10px;
+  padding-top: 5px;
+}
+
+#snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.glass-shine {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(115deg, transparent 18%, rgba(255,255,255,.35) 20%, transparent 23%),
+    linear-gradient(300deg, transparent 65%, rgba(255,255,255,.17) 67%, transparent 70%);
+}
+
+.glass-shine::after {
+  content: "";
+  position: absolute;
+  top: 7%;
+  left: 13%;
+  width: 24%;
+  height: 5%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  filter: blur(8px);
+}
+
+.globe::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 35%, #ffe9a6 0 3px, transparent 5px),
+    radial-gradient(circle at 85% 32%, #fff0bd 0 3px, transparent 6px),
+    radial-gradient(circle at 17% 62%, #fff2c6 0 2px, transparent 5px),
+    radial-gradient(circle at 88% 65%, #ffe6a0 0 3px, transparent 6px),
+    radial-gradient(circle at 50% 12%, #fff5d5 0 2px, transparent 5px);
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+.base {
+  position: relative;
+  z-index: 6;
+  width: 90%;
+  margin: -2px auto 0;
+  padding: 18px 14px 23px;
+  background: linear-gradient(145deg, #eee0c7, #c8a982 48%, #ead8b9);
+  border: 3px solid #a9875c;
+  border-radius: 10px 10px 30px 30px;
+  box-shadow:
+    inset 0 5px 10px rgba(255,255,255,.65),
+    0 15px 25px rgba(0,0,0,.35);
+  color: #66513b;
+}
+
+.ribbon {
+  font-size: 25px;
+  color: #8b3440;
+  margin-bottom: 8px;
+}
+
+.base p {
+  font-size: clamp(16px, 4vw, 21px);
+  margin: 0;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.instruction {
+  color: #eadbc8;
+  font-size: 14px;
+  margin: 24px 0 12px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+button {
+  border: 1px solid #e8cba3;
+  background: #e8d6bb;
+  color: #42372b;
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #fff0d7;
+  transform: translateY(-2px);
+}
+
+.message {
+  margin: 27px auto 0;
+  max-width: 410px;
+  color: #f4e7d5;
+  line-height: 1.8;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .8s;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signature {
+  color: #e8cba3;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+footer {
+  margin-top: 30px;
+  color: #aeb9a9;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <div class="eyebrow">UNA PEQUEÑA MAGIA DE NAVIDAD</div>
+
+  <h1>Nuestro pequeño mundo ❄️</h1>
+
+  <p class="subtitle">
+    Hay recuerdos que merecen quedarse<br>
+    suspendidos para siempre.
+  </p>
+
+  <div class="globe-area" id="globeArea" aria-label="Toca para agitar la bola de nieve">
+
+    <div class="globe" id="globe">
+
+      <div class="sky"></div>
+
+      <div class="tree one"></div>
+      <div class="tree two"></div>
+
+      <div class="ground"></div>
+
+      <div class="photo-frame">
+        <img src="nosotros.webp.jpg" alt="Nuestra fotografía de pequeños">
+        <div class="photo-caption">Un recuerdo para siempre ♡</div>
+      </div>
+
+      <canvas id="snow"></canvas>
+
+      <div class="glass-shine"></div>
+
+    </div>
+
+    <div class="base">
+      <div class="ribbon">♡</div>
+      <p>Mi lugar favorito<br>siempre será a tu lado</p>
+    </div>
+
+  </div>
+
+  <p class="instruction">✧ Toca la esfera para hacer nevar ✧</p>
+
+  <button id="shakeButton">Agitar nuestra Navidad ❄️</button>
+
+  <div class="message" id="message">
+    Aunque estemos lejos, hay recuerdos y personas
+    que hacen que cualquier lugar se sienta como hogar.
+
+    <div class="signature">
+      Con mucho cariño,<br>
+      tu pekitas &lt;3
+    </div>
+  </div>
+
+  <footer>HECHO CON MUCHO CARIÑO · NAVIDAD 2026</footer>
+
+</main>
+
+<script>
+const globe = document.getElementById("globe");
+const globeArea = document.getElementById("globeArea");
+const button = document.getElementById("shakeButton");
+const message = document.getElementById("message");
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+let width = 0;
+let height = 0;
+let snowPower = 1;
+
+function resizeCanvas() {
+  const rect = globe.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  width = rect.width;
+  height = rect.height;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  flakes = [];
+
+  for (let i = 0; i < 110; i++) {
+    flakes.push(createFlake(true));
+  }
+}
+
+function createFlake(randomStart = false) {
+  return {
+    x: Math.random() * width,
+    y: randomStart ? Math.random() * height : -10,
+    radius: Math.random() * 2.8 + 1,
+    speed: Math.random() * 1.3 + .5,
+    drift: Math.random() * .8 - .4,
+    opacity: Math.random() * .65 + .3
+  };
+}
+
+function drawSnow() {
+  ctx.clearRect(0, 0, width, height);
+
+  flakes.forEach(flake => {
+    ctx.beginPath();
+    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+    ctx.shadowBlur = 5;
+    ctx.shadowColor = "white";
+    ctx.fill();
+
+    flake.y += flake.speed * snowPower;
+    flake.x += flake.drift * snowPower;
+
+    if (flake.y > height + 5) {
+      flake.y = -5;
+      flake.x = Math.random() * width;
+    }
+
+    if (flake.x < 0) flake.x = width;
+    if (flake.x > width) flake.x = 0;
+  });
+
+  requestAnimationFrame(drawSnow);
+}
+
+function shakeGlobe() {
+  globe.classList.remove("shaking");
+
+  void globe.offsetWidth;
+
+  globe.classList.add("shaking");
+  snowPower = 5.2;
+
+  message.classList.add("show");
+
+  setTimeout(() => {
+    snowPower = 1;
+    globe.classList.remove("shaking");
+  }, 1100);
+}
+
+globeArea.addEventListener("click", shakeGlobe);
+button.addEventListener("click", shakeGlobe);
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+drawSnow();
+</script>
+
+</body>
+</html>
